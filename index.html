@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever With You 💜</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI';
+background:black;
+color:white;
+overflow:hidden;
+text-align:center;
+}
+
+.scene{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+animation:fade 0.8s;
+}
+
+.active{ display:flex; }
+
+@keyframes fade{
+from{opacity:0; transform:scale(0.95)}
+to{opacity:1; transform:scale(1)}
+}
+
+.card{
+background:rgba(255,255,255,0.12);
+padding:30px;
+border-radius:25px;
+backdrop-filter:blur(10px);
+max-width:420px;
+box-shadow:0 0 25px rgba(255,255,255,0.2);
+}
+
+.birthday-photo{
+width:150px;
+height:150px;
+border-radius:50%;
+object-fit:cover;
+margin:15px 0;
+border:3px solid #e0aaff;
+box-shadow:0 0 20px #e0aaff;
+animation:photoGlow 2s infinite alternate;
+}
+
+@keyframes photoGlow{
+from{ box-shadow:0 0 15px #e0aaff; }
+to{ box-shadow:0 0 35px #ffb3ff; }
+}
+
+.birthday-message{
+font-size:14px;
+line-height:1.6;
+margin-top:10px;
+opacity:0.9;
+}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#e0aaff;
+color:black;
+font-weight:bold;
+margin-top:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{ transform:scale(1.08); }
+
+.navBtns{
+margin-top:20px;
+}
+
+.navBtns button{
+margin:8px;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 4s linear forwards;
+}
+
+@keyframes float{
+to{ transform:translateY(-200px); opacity:0; }
+}
+
+.bar{
+width:80%;
+height:12px;
+background:rgba(255,255,255,0.2);
+border-radius:20px;
+overflow:hidden;
+margin:15px auto;
+}
+
+.fill{
+height:100%;
+width:0%;
+background:#e0aaff;
+transition:0.5s;
+}
+
+.gift{
+font-size:70px;
+cursor:pointer;
+animation:shake 1.5s infinite;
+}
+
+@keyframes shake{
+0%,100%{transform:rotate(0)}
+50%{transform:rotate(10deg)}
+}
+
+.handwrite{
+overflow:hidden;
+border-right:2px solid #fff;
+white-space:nowrap;
+animation:typing 4s steps(40,end), blink 0.7s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+.hugHeart{
+font-size:80px;
+animation:heartbeat 1.2s infinite;
+margin-top:20px;
+}
+
+@keyframes heartbeat{
+0%{transform:scale(1);}
+25%{transform:scale(1.2);}
+40%{transform:scale(1);}
+60%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body onclick="burstHearts()">
+
+<audio id="bgm" loop>
+<source src="ohpenne.mp3">
+</audio>
+
+<audio id="secretSong">
+<source src="unpeyare.mp3">
+</audio>
+
+<!-- 0 -->
+<div class="scene active" id="scene0">
+<div class="card">
+<h1>Happy Birthday 💜</h1>
+<img src="herphoto.jpg" class="birthday-photo">
+<p class="birthday-message">
+Once again happy birthday my everything 💜  
+You mean everything to me.  
+Your every birthday is more than a Diwali festival for me.  
+More than you, I get excited a lot.  
+I didn't buy you any gifts…  
+Instead I’ll give you me as your gift —  
+for every day, in every today and tomorrow.  
+I’ll always be there for you.  
+I love you as alwayssss! 🥹❤️
+</p>
+<button onclick="startStory()">Begin Our Story ✨</button>
+</div>
+</div>
+
+<!-- 1 -->
+<div class="scene" id="scene1">
+<div class="card">
+<h2>Few Little Memories of Us 💜</h2>
+<p>
+Every moment with you feels perfect.
+Every little thing we share feels special.
+
+Our little laughs,
+our random talks,
+our late-night messages…
+
+Each one of them means the world to me.
+They aren’t just memories —
+they are my favorite parts of life. 💜
+</p>
+<div class="navBtns">
+<button onclick="showScene(0)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="scene" id="scene2">
+<div class="card">
+<h2>Sept 7 2021 🌹</h2>
+<p>The day that made my world into a garden filled with roses</p>
+<div class="navBtns">
+<button onclick="showScene(1)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="scene" id="scene3">
+<div class="card">
+<h2>Aug 2022 🌧</h2>
+<p>The day that made me realise how mad I am on you</p>
+<div class="navBtns">
+<button onclick="showScene(2)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="scene" id="scene4">
+<div class="card">
+<h2>Oct 26 2022 🌌</h2>
+<p>The day I completely turned yours</p>
+<div class="navBtns">
+<button onclick="showScene(3)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="scene" id="scene5">
+<div class="card">
+<h2>Oct 27 2022 🏍</h2>
+<p>The day I felt so special! 🙈</p>
+<div class="navBtns">
+<button onclick="showScene(4)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="scene" id="scene6">
+<div class="card">
+<h2>Jan 08 2023 ⛈</h2>
+<p>Our first fight... Which made us stronger 🥹</p>
+<div class="navBtns">
+<button onclick="showScene(5)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="scene" id="scene7">
+<div class="card">
+<h2>Jan 15, 4:45 PM 2023 💜</h2>
+<p>The whole world stunned. Words can't describe ❤️</p>
+<div class="navBtns">
+<button onclick="showScene(6)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="scene" id="scene8">
+<div class="card">
+<h2>The song you made me listen to — the one I secretly kept in my heart 🥹❤️</h2>
+<button onclick="playSecretSong()">Play Song 🎧</button>
+<div class="navBtns">
+<button onclick="showScene(7)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="scene" id="scene9">
+<div class="card">
+<h2>Love Compatibility 💜</h2>
+<p id="loveText">Calculating...</p>
+<div class="bar">
+<div class="fill" id="loveFill"></div>
+</div>
+<button onclick="startLove()">Check Love 💜</button>
+<div class="navBtns">
+<button onclick="showScene(8)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 10 -->
+<div class="scene" id="scene10">
+<div class="card">
+<h2>Special Gift from special one 👀🎁</h2>
+<div class="gift" onclick="openGift()">🎁</div>
+<p id="giftMsg"></p>
+<div class="navBtns">
+<button onclick="showScene(9)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 11 -->
+<div class="scene" id="scene11">
+<div class="card">
+<h2>Why You Are Special To Me 💜</h2>
+<ul style="text-align:left;">
+<li>You stay even when things are hard.</li>
+<li>You understand my silence.</li>
+<li>You fight for us.</li>
+<li>You care more than I deserve.</li>
+<li>You make my world softer.</li>
+</ul>
+<div class="navBtns">
+<button onclick="showScene(10)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 12 -->
+<div class="scene" id="scene12">
+<div class="card">
+<h2>Come Here… 💜</h2>
+<p class="handwrite">If you were here right now… I would hold you tight.</p>
+<div class="hugHeart">🩷🫂</div>
+<div class="navBtns">
+<button onclick="showScene(11)">⬅ Back</button>
+<button onclick="nextScene()">Next ➜</button>
+</div>
+</div>
+</div>
+
+<!-- 13 -->
+<div class="scene" id="scene13">
+<div class="card">
+<h1>I Love You Forever 💜</h1>
+<p>Will you stay with me for all my tomorrows?</p>
+<button onclick="finalLock()">YES 💍💜</button>
+<button id="noBtn" onclick="runNo()">NO 😏</button>
+<div class="navBtns">
+<button onclick="showScene(12)">⬅ Back</button>
+</div>
+</div>
+</div>
+
+<script>
+
+let scene=0;
+let totalScenes=14;
+
+function showScene(i){
+if(i<0 || i>=totalScenes) return;
+document.getElementById("scene"+scene).classList.remove("active");
+scene=i;
+document.getElementById("scene"+scene).classList.add("active");
+}
+
+function nextScene(){ showScene(scene+1); }
+
+let startX=0;
+document.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;});
+document.addEventListener("touchend",e=>{
+let diff=e.changedTouches[0].clientX-startX;
+if(diff<-80) nextScene();
+if(diff>80) showScene(scene-1);
+});
+
+let bgm=document.getElementById("bgm");
+let secretSong=document.getElementById("secretSong");
+
+function startStory(){
+bgm.play().catch(()=>{});
+nextScene();
+}
+
+function playSecretSong(){
+bgm.pause();
+secretSong.currentTime=0;
+secretSong.play();
+}
+
+secretSong.onended=()=> bgm.play();
+
+function burstHearts(){
+for(let i=0;i<5;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💜";
+h.style.left=Math.random()*100+"vw";
+h.style.bottom="0";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),4000);
+}
+}
+
+function startLove(){
+let fill=document.getElementById("loveFill");
+let text=document.getElementById("loveText");
+let score=0;
+let interval=setInterval(()=>{
+score+=5;
+fill.style.width=score+"%";
+if(score>=100){
+clearInterval(interval);
+text.innerHTML="∞ Love Score 💜 <br>Your love always overtakes mine 🥹";
+}
+},200);
+}
+
+function openGift(){
+document.getElementById("giftMsg").innerHTML="I'm your forever gift — take me 😭💜";
+}
+
+function runNo(){
+let noBtn=document.getElementById("noBtn");
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*80+"%";
+noBtn.style.top=Math.random()*80+"%";
+}
+
+function finalLock(){
+document.body.innerHTML=`
+<div class="scene active">
+<div class="card">
+<h1 style="font-size:50px;">💜🔒💜</h1>
+<h2>Our Hearts Locked Forever</h2>
+<p>From today… until infinity.</p>
+<div class="hugHeart">🩷🫂</div>
+</div>
+</div>`;
+}
+
+</script>
+
+</body>
+</html>
